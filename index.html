@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:; script-src * 'unsafe-inline' 'unsafe-eval' data: blob:; img-src * data: blob:; connect-src * data: blob:;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thi Trắc Nghiệm Online</title>
+<script>
+window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+    svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background: #f4f6f9; color: #333; }
+.container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+h1, h2, h3 { text-align: center; color: #1a73e8; }
+.student-info-box { display: flex; gap: 20px; background: #f8f9fa; padding: 25px; border-radius: 8px; border: 2px dashed #1a73e8; margin-bottom: 25px; align-items: flex-start; flex-wrap: wrap; }
+.info-group { flex: 1; min-width: 200px; display: flex; flex-direction: column; }
+.info-group label { font-weight: bold; margin-bottom: 8px; color: #495057; }
+.info-input { padding: 12px; font-size: 1rem; border: 1px solid #ced4da; border-radius: 6px; outline: none; }
+.info-input:focus { border-color: #1a73e8; box-shadow: 0 0 0 0.2rem rgba(26,115,232,0.25); }
+.info-input:disabled { background-color: #e9ecef; cursor: not-allowed; color: #1a73e8; font-weight: bold; text-align: center; border-color: #cbd5e1; }
+.btn-start { display: block; width: 220px; height: 50px; margin: 20px auto; background: #1a73e8; color: white; border: none; border-radius: 25px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(26,115,232,0.3); transition: all 0.2s; }
+.btn-start:hover { background: #1557b0; transform: translateY(-1px); }
+#quiz-content-wrapper { display: none; }
+.section-title { background: #e8f0fe; color: #1967d2; padding: 12px; border-radius: 6px; margin-top: 35px; font-weight: bold; font-size: 1.15rem; text-transform: uppercase; }
+.question { background: #fff; border: 1px solid #e0e0e0; padding: 20px; margin: 20px 0; border-radius: 8px; position: relative; }
+.question-header { font-weight: bold; margin-bottom: 12px; color: #202124; }
+.question-row { display: flex; flex-direction: column; gap: 15px; align-items: stretch; }
+.question-content { flex: 1; }
+/* Điều chỉnh tikz-container lấy trọn 100% và ép canh giữa */
+.tikz-container { width: 100%; max-width: 100%; text-align: center; display: flex; flex-direction: column; gap: 12px; justify-content: center; align-items: center; margin: 10px auto; }
+/* Thiết lập chiều rộng 60% cho toàn bộ ảnh con xuất hiện trong câu hỏi */
+.tikz-container img { width: 60% !important; max-width: 100% !important; height: auto; border-radius: 6px; border: 1px solid #f0f0f0; background: #fff; display: block; margin: 0 auto; }
+.choice-box { margin: 8px 0; padding: 10px; border-radius: 6px; border: 1px solid #f1f3f4; display: flex; align-items: center; transition: background 0.2s; }
+.choice-box:hover { background: #f8f9fa; }
+.choice-box input { margin-right: 12px; transform: scale(1.15); cursor: pointer; }
+.tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+.tf-table th, .tf-table td { border: 1px solid #dae0e5; padding: 10px; text-align: left; word-wrap: break-word; }
+.tf-table th { background: #f8f9fa; text-align: center; font-weight: bold; }
+.tf-table th:nth-child(1), .tf-table td:nth-child(1) { width: 80%; }
+.tf-table th:nth-child(2), .tf-table td:nth-child(2) { width: 10%; text-align: center; }
+.tf-table th:nth-child(3), .tf-table td:nth-child(3) { width: 10%; text-align: center; }
+.tf-table input { transform: scale(1.2); cursor: pointer; display: block; margin: auto; }
+.short-input { padding: 10px; width: 200px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 6px; outline: none; transition: border-color 0.2s; }
+.short-input:focus { border-color: #1a73e8; }
+.explanation-box { display: none; background: #fff9db; border-left: 4px solid #fcc419; padding: 15px; margin-top: 15px; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+.explanation-title { font-weight: bold; color: #f59f00; margin-bottom: 5px; text-transform: uppercase; }
+button.btn-submit { display: block; width: 200px; height: 50px; margin: 40px auto; background: #28a745; color: white; border: none; border-radius: 25px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(40,167,69,0.3); transition: all 0.2s; }
+button.btn-submit:hover { background: #218838; transform: translateY(-1px); }
+#result-box { background: #fff; border-radius: 8px; margin-top: 20px; }
+.MathJax { font-size: 108% !important; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>ĐỀ THI TRẮC NGHIỆM ONLINE</h1>
+    <div id="login-box">
+        <div class="student-info-box">
+            <div class="info-group">
+                <label>Mã đề:</label>
+                <input type="text" class="info-input" value="TT01" disabled>
+            </div>
+            <div class="info-group">
+                <label for="studentName">Họ và tên học sinh:</label>
+                <input type="text" id="studentName" class="info-input" placeholder="Ví dụ: Nguyễn Văn A" required>
+            </div>
+            <div class="info-group">
+                <label for="studentClass">Lớp:</label>
+                <input type="text" id="studentClass" class="info-input" placeholder="Ví dụ: 12A1" required>
+            </div>
+        </div>
+        <button type="button" class="btn-start" onclick="startExam()">Bắt đầu làm bài</button>
+    </div>
+    <div id="quiz-content-wrapper">
+        <form id="quizForm">
+<div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</div>
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 1. [Câu 1] Cho hình chóp tứ giác đều $S.ABCD$ có độ dài cạnh đáy là $\sqrt{2}$ và tam giác $SAC$ đều. Độ dài cạnh bên của hình chóp đã cho bằng</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q0" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $2$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q0" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $1$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q0" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $\sqrt{3}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q0" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $\sqrt{2}$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Đáy $ABCD$ là hình vuông cạnh $AB = \sqrt{2}$.<br>
+		Độ dài đường chéo của đáy là:
+		\[AC = AB\sqrt{2} = \sqrt{2} \cdot \sqrt{2} = 2\]
+		Vì tam giác $SAC$ đều nên độ dài cạnh bên của hình chóp bằng độ dài cạnh $AC$:<br>
+		\[SA = SC = AC = 2\]
+		Vậy độ dài cạnh bên của hình chóp bằng $2$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 2. [Câu 2] Cho lăng trụ đứng $ABC.A'B'C'$ có tất cả các cạnh bằng $1$. Góc tạo bởi đường thẳng $A'C$ và mặt phẳng $\left(ABC\right)$ bằng</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q1" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $45^\circ$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q1" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $60^\circ$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q1" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $30^\circ$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q1" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $90^\circ$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Vì $ABC.A'B'C'$ là lăng trụ đứng nên $A'A \perp \left(ABC\right)$.<br>
+		Do đó, hình chiếu vuông góc của đường thẳng $A'C$ lên mặt phẳng $\left(ABC\right)$ là đường thẳng $AC$.<br>
+		Góc giữa đường thẳng $A'C$ và mặt phẳng $\left(ABC\right)$ bằng góc giữa đường thẳng $A'C$ và $AC$, chính là góc $\widehat{A'CA}$.<br>
+		Tam giác $A'AC$ vuông tại $A$ và có $AA' = AC = 1$ nên tam giác $A'AC$ vuông cân tại $A$.<br>
+		Suy ra $\widehat{A'CA} = 45^\circ$.<br>
+		Vậy góc tạo bởi đường thẳng $A'C$ và mặt phẳng $\left(ABC\right)$ bằng $45^\circ$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 3. [Câu 3] Họ nguyên hàm của hàm số $f(x) = x - \frac{1}{x^2}$ là</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q2" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $1 + \frac{1}{x} + C$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q2" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $\frac{1}{2}x^2 - \frac{1}{x} + C$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q2" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $\frac{1}{2}x^2 + \frac{1}{x} + C$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q2" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $x + \frac{1}{x} + C$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Ta có:
+		\[\int f(x) \mathrm{d}x = \int \left(x - \frac{1}{x^2}\right) \mathrm{d}x = \frac{x^2}{2} + \frac{1}{x} + C = \frac{1}{2}x^2 + \frac{1}{x} + C\]
+		Do đó, họ nguyên hàm của hàm số đã cho là $\frac{1}{2}x^2 + \frac{1}{x} + C$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 4. [Câu 4] Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$ và có bảng xét dấu của $f'(x)$ như sau:
+	
+		
+	
+	Số điểm cực đại của hàm số $y = f(x)$ là</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q3" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $1$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q3" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $3$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q3" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $4$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q3" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $2$
+                </label>
+            </div>
+            
+                </div>
+                <div class="tikz-container"><img src="D:\MYPY\APPQLCH\AUTOTEX\TT01\images\p1_q3_tab_0.png" style="width: 60%; max-width: 100%; height: auto; display: block; margin: 10px auto;"></div>
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Dựa vào bảng xét dấu của $f'(x)$ và giả thiết hàm số liên tục trên $\mathbb{R}$:<br>
+		- Khi $x$ đi qua $-1$, $f'(x)$ đổi dấu từ dương sang âm nên $x = -1$ là một điểm cực đại của hàm số.<br>
+		- Khi $x$ đi qua $0$, $f'(x)$ đổi dấu từ âm sang dương nên $x = 0$ là một điểm cực tiểu của hàm số.<br>
+		- Khi $x$ đi qua $1$, $f'(x)$ đổi dấu từ dương sang âm nên $x = 1$ là một điểm cực đại của hàm số.<br>
+		- Khi $x$ đi qua $2$, $f'(x)$ không đổi dấu (vẫn mang dấu âm) nên $x = 2$ không phải là điểm cực trị của hàm số.<br>
+		Vậy hàm số $y = f(x)$ có $2$ điểm cực đại.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 5. [Câu 5] Trong không gian với hệ trục tọa độ $Oxyz$, một vật thể nằm giữa hai mặt phẳng $x=a; x=b$ với $a<b$, thiết diện của vật thể bị cắt bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ $\left(a \le x \le b\right)$ là một hình phẳng có diện tích bằng $S(x)$, $S(x)$ là một hàm liên tục trên $\left[a;b\right]$. Thể tích vật thể được tính bằng công thức</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q4" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $\int\limits_a^b \left(S(x)\right)^2 \mathrm{d}x$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q4" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $\pi \int\limits_a^b \left(S(x)\right)^2 \mathrm{d}x$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q4" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $\pi \int\limits_a^b S(x) \mathrm{d}x$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q4" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $\int\limits_a^b S(x) \mathrm{d}x$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Theo công thức tính thể tích vật thể, thể tích $V$ của vật thể giới hạn bởi hai mặt phẳng $x=a$ và $x=b$ có diện tích thiết diện là $S(x)$ được tính bởi công thức:
+		\[V = \int\limits_a^b S(x) \mathrm{d}x\]</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 6. [Câu 6] Doanh thu bán hàng trong $20$ ngày của một cửa hàng được ghi lại ở bảng sau (đơn vị: triệu đồng):
+	
+		
+	
+	Khoảng biến thiên của mẫu số liệu ghép nhóm trên bằng</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q5" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $13$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q5" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $12$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q5" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $11$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q5" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $10$
+                </label>
+            </div>
+            
+                </div>
+                <div class="tikz-container"><img src="D:\MYPY\APPQLCH\AUTOTEX\TT01\images\p1_q5_tab_0.png" style="width: 60%; max-width: 100%; height: auto; display: block; margin: 10px auto;"></div>
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Khoảng biến thiên của mẫu số liệu ghép nhóm là hiệu số giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên.<br>
+		Do đó, khoảng biến thiên bằng:
+		\[R = 15 - 5 = 10\]</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 7. [Câu 7] Trong không gian với hệ trục tọa độ $Oxyz$, cho các điểm $A\left(1;1;2\right), B\left(3;2;-3\right)$. Phương trình mặt cầu $(S)$ có tâm $A$ và đi qua điểm $B$ là</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q6" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> ${\left(x-1\right)}^2+{\left(y-1\right)}^2+{\left(z-2\right)}^2=\sqrt{30}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q6" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> ${\left(x-1\right)}^2+{\left(y-1\right)}^2+{\left(z-2\right)}^2=30$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q6" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> ${\left(x+1\right)}^2+{\left(y+1\right)}^2+{\left(z+2\right)}^2=30$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q6" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> ${\left(x+1\right)}^2+{\left(y+1\right)}^2+{\left(z+2\right)}^2=\sqrt{30}$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Bán kính mặt cầu $(S)$ là $R = AB = \sqrt{{\left(3-1\right)}^2 + {\left(2-1\right)}^2 + {\left(-3-2\right)}^2} = \sqrt{4 + 1 + 25} = \sqrt{30}$.<br>
+		Phương trình mặt cầu $(S)$ có tâm $A\left(1;1;2\right)$ và bán kính $R = \sqrt{30}$ là:<br>
+		${\left(x-1\right)}^2+{\left(y-1\right)}^2+{\left(z-2\right)}^2 = 30$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 8. [Câu 8] Tập giá trị của hàm số $y = 3\cos 2x$ là</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q7" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $T=\left[-3;3\right]$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q7" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $T=\mathbb{R}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q7" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $T=\left[-2;2\right]$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q7" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $T=\left[-6;6\right]$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Ta có $-1 \le \cos 2x \le 1 \Leftrightarrow -3 \le 3\cos 2x \le 3 \Leftrightarrow -3 \le y \le 3$.<br>
+		Vậy tập giá trị của hàm số là $T=\left[-3;3\right]$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 9. [Câu 9] Cho tứ diện $ABCD$. Gọi $M, N$ lần lượt là trung điểm của $AD$ và $BC$. Tổng $\overrightarrow{AB}+\overrightarrow{DC}$ bằng</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q8" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $2\overrightarrow{NM}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q8" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $2\overrightarrow{MN}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q8" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $\vec{0}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q8" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $2\overrightarrow{AD}$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Vì $M, N$ lần lượt là trung điểm của $AD$ và $BC$ nên ta có:<br>
+		$\overrightarrow{AB} = \overrightarrow{AM} + \overrightarrow{MN} + \overrightarrow{NB}$<br>
+		$\overrightarrow{DC} = \overrightarrow{DM} + \overrightarrow{MN} + \overrightarrow{NC}$<br>
+		Cộng hai đẳng thức vectơ trên, ta được:<br>
+		$\overrightarrow{AB} + \overrightarrow{DC} = \left(\overrightarrow{AM} + \overrightarrow{DM}\right) + 2\overrightarrow{MN} + \left(\overrightarrow{NB} + \overrightarrow{NC}\right)$<br>
+		Mà $M$ là trung điểm của $AD$ nên $\overrightarrow{AM} + \overrightarrow{DM} = \vec{0}$.<br>
+		$N$ là trung điểm của $BC$ nên $\overrightarrow{NB} + \overrightarrow{NC} = \vec{0}$.<br>
+		Do đó, $\overrightarrow{AB} + \overrightarrow{DC} = 2\overrightarrow{MN}$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 10. [Câu 10] Cho cấp số nhân $\left(u_n\right)$ với $u_1=2$ và $u_5=162$. Giá trị của công bội $q$ bằng</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q9" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $q=3$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q9" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $q=\frac{1}{3}$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q9" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $q=\pm 3$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q9" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $q=\pm\frac{1}{3}$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Ta có công thức số hạng tổng quát của cấp số nhân: $u_n = u_1 \cdot q^{n-1}$.<br>
+		Áp dụng với $u_5$, ta có:<br>
+		$u_5 = u_1 \cdot q^4 \Leftrightarrow 162 = 2 \cdot q^4 \Leftrightarrow q^4 = 81 \Leftrightarrow q = \pm 3$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 11. [Câu 11] Nghiệm của phương trình $\log_3\left(x+1\right)=2$ là</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q10" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $x=10$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q10" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $x=5$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q10" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $x=6$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q10" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $x=8$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Điều kiện xác định: $x+1 > 0 \Leftrightarrow x > -1$.<br>
+		Phương trình đã cho tương đương với:<br>
+		$x+1 = 3^2 \Leftrightarrow x+1 = 9 \Leftrightarrow x = 8$ (thỏa mãn điều kiện).</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 12. [Câu 12] Trong không gian với hệ trục tọa độ $Oxyz$, mặt phẳng đi qua $M\left(1;2;-4\right)$ và vuông góc với trục $Oz$ có phương trình là</div>
+        
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q11" value="0">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">A.</span> $z=4$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q11" value="1">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">B.</span> $x+2y+4z-21=0$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q11" value="2">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">C.</span> $x+2y-4z-21=0$
+                </label>
+            </div>
+            
+            <div class="choice-box">
+                <label style="display:flex; align-items:center; width:100%; cursor:pointer;">
+                    <input type="radio" name="p1_q11" value="3">
+                    <span style="color:#1a73e8; font-weight:bold; margin-right:8px;">D.</span> $z=-4$
+                </label>
+            </div>
+            
+                </div>
+                
+            </div>
+            <div class="explanation-box p1-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Trục $Oz$ có vectơ chỉ phương là $\vec{k} = \left(0;0;1\right)$.<br>
+		Mặt phẳng vuông góc với trục $Oz$ nên nhận $\vec{k} = \left(0;0;1\right)$ làm vectơ pháp tuyến.<br>
+		Phương trình mặt phẳng đi qua điểm $M\left(1;2;-4\right)$ và vuông góc với $Oz$ là:<br>
+		$0\cdot\left(x-1\right) + 0\cdot\left(y-2\right) + 1\cdot\left(z-\left(-4\right)\right) = 0 \Leftrightarrow z+4 = 0 \Leftrightarrow z = -4$.</div>
+            </div>
+        </div>
+        <div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai</div>
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 1. Trong một cuộc thi Olympic môn Toán dành cho học sinh THPT, trường THPT A có $51$ học sinh và trường THPT B có $24$ học sinh tham dự. Giả sử xác suất giành huy chương vàng của mỗi học sinh của trường A và B lần lượt là $0{,}08$ và $0{,}06$. Chọn ngẫu nhiên một học sinh trong số các học sinh tham dự.</div>
+                    <p style="font-style: italic; font-size: 0.9rem; color: #5f6368; margin-top:-5px;">Chọn Đúng (Đ) hoặc Sai (S) cho từng khẳng định:</p>
+                    <table class="tf-table">
+                        <tr>
+                            <th>Khẳng định</th>
+                            <th>Đúng</th>
+                            <th>Sai</th>
+                        </tr>
+        
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">a)</span> Xác suất để học sinh được chọn thuộc trường A là $\frac{17}{25}$.</td>
+                            <td class="center"><input type="radio" name="p2_q0_0" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q0_0" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">b)</span> Biết rằng học sinh được chọn thuộc trường B, xác suất để học sinh đó không giành được huy chương vàng là $0{,}92$.</td>
+                            <td class="center"><input type="radio" name="p2_q0_1" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q0_1" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">c)</span> Xác suất để học sinh được chọn giành huy chương vàng là $\frac{48}{625}$.</td>
+                            <td class="center"><input type="radio" name="p2_q0_2" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q0_2" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">d)</span> Biết rằng học sinh được chọn giành huy chương vàng, xác suất để học sinh đó thuộc trường A là $\frac{17}{23}$.</td>
+                            <td class="center"><input type="radio" name="p2_q0_3" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q0_3" value="S"></td>
+                        </tr>
+            
+                    </table>
+                </div>
+                
+            </div>
+            <div class="explanation-box p2-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>Tổng số học sinh tham gia kì thi là: $51 + 24 = 75$ học sinh.<br>
+		Gọi $A$ là biến cố: "Học sinh được chọn thuộc trường A".<br>
+		Gọi $B$ là biến cố: "Học sinh được chọn thuộc trường B".<br>
+		Gọi $H$ là biến cố: "Học sinh được chọn giành huy chương vàng".<br>
+		- Ta có: $P(A) = \frac{51}{75} = \frac{17}{25}$. Suy ra mệnh đề a) Đúng.<br>
+		- Biết học sinh được chọn thuộc trường B, xác suất để học sinh đó không giành được huy chương vàng là: $P(\bar{H}|B) = 1 - P(H|B) = 1 - 0{,}06 = 0{,}94$. Suy ra mệnh đề b) Sai.<br>
+		- Xác suất để học sinh được chọn giành huy chương vàng là:
+		\[
+		P(H) = P(A) \cdot P(H|A) + P(B) \cdot P(H|B) = \frac{17}{25} \cdot 0{,}08 + \frac{8}{25} \cdot 0{,}06 = \frac{46}{625}.
+		\]
+		Suy ra mệnh đề c) Sai.<br>
+		- Xác suất để học sinh được chọn thuộc trường A, biết rằng học sinh đó giành huy chương vàng là:
+		\[
+		P(A|H) = \frac{P(A \cap H)}{P(H)} = \frac{P(A) \cdot P(H|A)}{P(H)} = \frac{\frac{17}{25} \cdot 0{,}08}{\frac{46}{625}} = \frac{17}{23}.
+		\]
+		Suy ra mệnh đề d) Đúng.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 2. Cho hàm số $y = \frac{ax^2+bx+c}{x-d}$ có đồ thị như hình vẽ:</div>
+                    <p style="font-style: italic; font-size: 0.9rem; color: #5f6368; margin-top:-5px;">Chọn Đúng (Đ) hoặc Sai (S) cho từng khẳng định:</p>
+                    <table class="tf-table">
+                        <tr>
+                            <th>Khẳng định</th>
+                            <th>Đúng</th>
+                            <th>Sai</th>
+                        </tr>
+        
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">a)</span> Hàm số đã cho đồng biến trên $\mathbb{R}$</td>
+                            <td class="center"><input type="radio" name="p2_q1_0" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q1_0" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">b)</span> Đồ thị hàm số có tiệm cận xiên là đường thẳng $y = x+2$</td>
+                            <td class="center"><input type="radio" name="p2_q1_1" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q1_1" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">c)</span> Giá trị lớn nhất của hàm số trên đoạn $\left[-2;1\right]$ là $5$</td>
+                            <td class="center"><input type="radio" name="p2_q1_2" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q1_2" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">d)</span> Các hệ số $a,b,c,d$ thỏa mãn $a^2+b^2+c^2+d^2=30$</td>
+                            <td class="center"><input type="radio" name="p2_q1_3" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q1_3" value="S"></td>
+                        </tr>
+            
+                    </table>
+                </div>
+                
+            </div>
+            <div class="explanation-box p2-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>- Từ đồ thị hàm số ta thấy đường tiệm cận đứng là $x = 2$, suy ra $d = 2$.<br>
+		- Đường tiệm cận xiên đi qua hai điểm $\left(-2; 0\right)$ và $\left(0; 2\right)$ nên có phương trình $y = x+2$. Do đó mệnh đề b) đúng.<br>
+		- Hàm số có dạng $y = x + 2 + \frac{k}{x-2} = \frac{x^2 - 4 + k}{x-2}$.<br>
+		- Dựa vào đồ thị, tại $x = 1$ thì $y = 4$. Thay vào công thức hàm số ta được: $4 = \frac{1 - 4 + k}{1-2} \Rightarrow k = -1$.<br>
+		- Khi đó hàm số là $y = \frac{x^2 - 5}{x-2}$ với $a = 1, b = 0, c = -5, d = 2$.<br>
+		- Tập xác định của hàm số là $D = \mathbb{R} \setminus \left\{2\right\}$, do đó hàm số không thể đồng biến trên $\mathbb{R}$. Vậy mệnh đề a) sai.<br>
+		- Trên đoạn $\left[-2;1\right]$, ta có $y' = 1 + \frac{1}{\left(x-2\right)^2} > 0, \forall x \in \left[-2; 1\right]$.<br>
+		- Suy ra giá trị lớn nhất của hàm số trên đoạn $\left[-2;1\right]$ là $y\left(1\right) = 4$. Vậy mệnh đề c) sai.<br>
+		- Ta có $a^2+b^2+c^2+d^2 = 1^2 + 0^2 + \left(-5\right)^2 + 2^2 = 30$. Vậy mệnh đề d) đúng.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 3. Trong không gian với hệ trục tọa độ $Oxyz$, cho các điểm $A\left(-2;0;0\right), B\left(0;-2;0\right), C\left(0;0;-2\right)$. Điểm $D$ khác gốc tọa độ sao cho $DA, DB, DC$ đôi một vuông góc.</div>
+                    <p style="font-style: italic; font-size: 0.9rem; color: #5f6368; margin-top:-5px;">Chọn Đúng (Đ) hoặc Sai (S) cho từng khẳng định:</p>
+                    <table class="tf-table">
+                        <tr>
+                            <th>Khẳng định</th>
+                            <th>Đúng</th>
+                            <th>Sai</th>
+                        </tr>
+        
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">a)</span> Mặt phẳng $\left(ABC\right)$ có phương trình $\frac{x}{2} + \frac{y}{2} + \frac{z}{2} = -1$</td>
+                            <td class="center"><input type="radio" name="p2_q2_0" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q2_0" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">b)</span> Cosin góc giữa hai mặt phẳng $\left(ABC\right)$ và $\left(Oxy\right)$ bằng $\frac{1}{\sqrt{3}}$</td>
+                            <td class="center"><input type="radio" name="p2_q2_1" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q2_1" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">c)</span> Tọa độ điểm $D$ là $\left(-\frac{4}{3};-\frac{4}{3};-\frac{4}{3}\right)$</td>
+                            <td class="center"><input type="radio" name="p2_q2_2" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q2_2" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">d)</span> Gọi $I\left(a;b;c\right)$ là tâm mặt cầu ngoại tiếp tứ diện $ABCD$, ta có $a+b+c=-1$</td>
+                            <td class="center"><input type="radio" name="p2_q2_3" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q2_3" value="S"></td>
+                        </tr>
+            
+                    </table>
+                </div>
+                
+            </div>
+            <div class="explanation-box p2-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>- Phương trình mặt phẳng $\left(ABC\right)$ theo đoạn chắn là: $\frac{x}{-2} + \frac{y}{-2} + \frac{z}{-2} = 1 \iff \frac{x}{2} + \frac{y}{2} + \frac{z}{2} = -1$. Vậy mệnh đề a) đúng.<br>
+		- Mặt phẳng $\left(ABC\right)$ có vectơ pháp tuyến là $\vec{n}_1 = \left(1; 1; 1\right)$. Mặt phẳng $\left(Oxy\right)$ có vectơ pháp tuyến là $\vec{n}_2 = \left(0; 0; 1\right)$.<br>
+		- Gọi $\varphi$ là góc giữa hai mặt phẳng $\left(ABC\right)$ và $\left(Oxy\right)$, ta có:<br>
+		$\cos\varphi = \frac{\left|\vec{n}_1 \cdot \vec{n}_2\right|}{\left|\vec{n}_1\right| \cdot \left|\vec{n}_2\right|} = \frac{\left|1\right|}{\sqrt{3} \cdot 1} = \frac{1}{\sqrt{3}}$. Vậy mệnh đề b) đúng.<br>
+		- Gọi $D\left(x; y; z\right)$. Ta có $\vec{DA} = \left(-2-x; -y; -z\right)$, $\vec{DB} = \left(-x; -2-y; -z\right)$, $\vec{DC} = \left(-x; -y; -2-z\right)$.<br>
+		- Vì $DA, DB, DC$ đôi một vuông góc nên:<br>
+		$\begin{cases} \vec{DA} \cdot \vec{DB} = 0 <br> \vec{DB} \cdot \vec{DC} = 0 <br> \vec{DC} \cdot \vec{DA} = 0 \end{cases} \iff \begin{cases} x\left(x+2\right) + y\left(y+2\right) + z^2 = 0 <br> x^2 + y\left(y+2\right) + z\left(z+2\right) = 0 <br> x\left(x+2\right) + y^2 + z\left(z+2\right) = 0 \end{cases} \iff \begin{cases} x^2+y^2+z^2+2x+2y = 0 <br> x^2+y^2+z^2+2y+2z = 0 <br> x^2+y^2+z^2+2x+2z = 0 \end{cases}$<br>
+		Từ hệ phương trình trên, trừ vế theo vế ta thu được $x = y = z$.<br>
+		Thay $y = z = x$ vào phương trình thứ nhất ta được: $3x^2 + 4x = 0 \iff \left[\begin{aligned} &x = 0 <br> &x = -\frac{4}{3} \end{aligned}\right.$<br>
+		Vì $D$ khác gốc tọa độ $O\left(0;0;0\right)$ nên $x = -\frac{4}{3}$.<br>
+		Suy ra $D\left(-\frac{4}{3}; -\frac{4}{3}; -\frac{4}{3}\right)$. Vậy mệnh đề c) đúng.<br>
+		- Gọi $I\left(a; b; c\right)$ là tâm mặt cầu ngoại tiếp tứ diện $ABCD$. Ta có $IA = IB = IC = ID$.<br>
+		Từ $IA = IB \iff \left(a+2\right)^2 + b^2 + c^2 = a^2 + \left(b+2\right)^2 + c^2 \iff a = b$.<br>
+		Từ $IB = IC \iff a^2 + \left(b+2\right)^2 + c^2 = a^2 + b^2 + \left(c+2\right)^2 \iff b = c$.<br>
+		Suy ra $a = b = c$.<br>
+		Từ $IA = ID \iff \left(a+2\right)^2 + 2a^2 = 3\left(a + \frac{4}{3}\right)^2 \iff 3a^2 + 4a + 4 = 3\left(a^2 + \frac{8}{3}a + \frac{16}{9}\right) \iff 4a = -\frac{4}{3} \iff a = -\frac{1}{3}$.<br>
+		Do đó $a = b = c = -\frac{1}{3}$.<br>
+		Vậy $a+b+c = -\frac{1}{3} - \frac{1}{3} - \frac{1}{3} = -1$. Mệnh đề d) đúng.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 4. Bút viết của một bảng vẽ điện tử được để trong một chiếc giá là một khối tròn xoay có mặt cắt qua trục là một hình phẳng có hình dạng và các kích thước gắn với hệ trục tọa độ $Oxy$ như hình vẽ dưới đây:
+	Biết biên của mặt cắt gồm hai nửa đường tròn đường kính $AB, CD$ và một cung của parabol đỉnh $O$, nhận $Ox$ là trục đối xứng; cho $AB = CD = 3\text{ cm}$, $OI = 1\text{ cm}$, $AD = 3\text{ cm}$, $MN = 2\text{ cm}$, đơn vị trên hệ trục là $1\text{ cm}$.
+
+	</div>
+                    <p style="font-style: italic; font-size: 0.9rem; color: #5f6368; margin-top:-5px;">Chọn Đúng (Đ) hoặc Sai (S) cho từng khẳng định:</p>
+                    <table class="tf-table">
+                        <tr>
+                            <th>Khẳng định</th>
+                            <th>Đúng</th>
+                            <th>Sai</th>
+                        </tr>
+        
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">a)</span> Phương trình của parabol là $y^2 = \frac{1}{2}x$.</td>
+                            <td class="center"><input type="radio" name="p2_q3_0" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q3_0" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">b)</span> Diện tích mặt cắt (làm tròn tới hàng đơn vị) là $14\text{ cm}^2$.</td>
+                            <td class="center"><input type="radio" name="p2_q3_1" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q3_1" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">c)</span> Thể tích phần lõm của giá để bút được tính bằng công thức $\pi \int_{0}^{2} \frac{1}{2}x\text{d}x$.</td>
+                            <td class="center"><input type="radio" name="p2_q3_2" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q3_2" value="S"></td>
+                        </tr>
+            
+                        <tr>
+                            <td><span style="font-weight:bold; color:#5f6368;">d)</span> Thể tích của toàn bộ giá để bút (làm tròn tới hàng phần chục) bằng $65{,}4\text{ cm}^3$.</td>
+                            <td class="center"><input type="radio" name="p2_q3_3" value="Đ"></td>
+                            <td class="center"><input type="radio" name="p2_q3_3" value="S"></td>
+                        </tr>
+            
+                    </table>
+                </div>
+                <div class="tikz-container"><img src="D:\MYPY\APPQLCH\AUTOTEX\TT01\images\p2_q3_0.png" style="width: 60%; max-width: 100%; height: auto; display: block; margin: 10px auto;"></div>
+            </div>
+            <div class="explanation-box p2-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div>- Gắn hệ trục tọa độ $Oxy$ như hình vẽ: <br>
+		Vì $OI = 1\text{ cm}$ và $I$ nằm trên chiều âm của trục $Ox$ nên $I\left(-1; 0\right)$. <br>
+		Đoạn thẳng $AD$ vuông góc với $Ox$ tại $I$, có độ dài $AD = 3\text{ cm}$ nên $A\left(-1; 1{,}5\right)$ và $D\left(-1; -1{,}5\right)$. <br>
+		Vì $AB = 3\text{ cm}$ và song song với $Ox$ nên $B\left(2; 1{,}5\right)$. Tương tự $C\left(2; -1{,}5\right)$. <br>
+		$M, N$ nằm trên đường thẳng $x = 2$. Do tính đối xứng và $MN = 2\text{ cm}$ nên $M\left(2; 1\right)$ và $N\left(2; -1\right)$. <br>
+		- Mệnh đề a) Đúng: Parabol đỉnh $O\left(0;0\right)$ có trục đối xứng là $Ox$ nên có phương trình dạng $y^2 = 2px$ (hoặc $x = ay^2$). Do parabol đi qua $M\left(2; 1\right)$ nên $1^2 = 2p \cdot 2 \Rightarrow 2p = \frac{1}{2} \Rightarrow y^2 = \frac{1}{2}x$. <br>
+		- Mệnh đề b) Sai: Diện tích mặt cắt gồm diện tích hình chữ nhật $ABCD$ cộng với diện tích hai nửa hình tròn đường kính $AB, CD$ và trừ đi diện tích phần lõm giới hạn bởi cung parabol $MON$ và đoạn thẳng $MN$. <br>
+		$S_{ABCD} = AD \cdot AB = 3 \cdot 3 = 9\text{ cm}^2$. <br>
+		Diện tích hai nửa hình tròn là $2 \cdot \frac{1}{2} \pi R^2 = \pi \cdot 1{,}5^2 = 2{,}25\pi \approx 7{,}07\text{ cm}^2$. <br>
+		Diện tích phần lõm: $S_{\text{lõm}} = \int_{-1}^{1} \left(2 - 2y^2\right) \text{d}y = \frac{8}{3} \approx 2{,}67\text{ cm}^2$. <br>
+		Diện tích mặt cắt: $S = 9 + 7{,}07 - 2{,}67 \approx 13{,}4\text{ cm}^2 \approx 13\text{ cm}^2$. <br>
+		- Mệnh đề c) Đúng: Thể tích phần lõm tạo thành khi quay phần hình phẳng giới hạn bởi parabol $y^2 = \frac{1}{2}x \Rightarrow y = \sqrt{\frac{1}{2}x}$ (nhánh trên), trục hoành $Ox$, từ $x = 0$ đến $x = 2$ quanh trục $Ox$. Công thức tính là: $V_{\text{lõm}} = \pi \int_{0}^{2} y^2 \text{d}x = \pi \int_{0}^{2} \frac{1}{2}x \text{d}x$. <br>
+		- Mệnh đề d) Sai: Thể tích toàn bộ giá để bút bằng thể tích vật thể tròn xoay phía ngoài trừ đi thể tích phần lõm: <br>
+		$V_{\text{ngoài}} = \pi \int_{-1}^{2} \left(1{,}5 + \sqrt{2{,}25 - \left(x - 0{,}5\right)^2}\right)^2 \text{d}x \approx 68{,}65\text{ cm}^3$. <br>
+		$V_{\text{lõm}} = \pi \int_{0}^{2} \frac{1}{2}x \text{d}x = \pi \approx 3{,}14\text{ cm}^3$. <br>
+		$V = V_{\text{ngoài}} - V_{\text{lõm}} \approx 68{,}65 - 3{,}14 = 65{,}51\text{ cm}^3 \approx 65{,}5\text{ cm}^3$.</div>
+            </div>
+        </div>
+        <div class="section-title">PHẦN III. Câu trắc nghiệm trả lời ngắn</div>
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 1. Trong không gian với hệ trục tọa độ $Oxyz$, cho hai điểm $A\left(6;0;4\right), B\left(-3;-2;1\right)$ và mặt phẳng $(P):x+y+5z+1=0$. Biết $M$ là điểm thuộc mặt phẳng $(P)$ sao cho $MA+MB$ đạt giá trị nhỏ nhất, tính độ dài đoạn $OM$ (không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng tới hàng phần trăm).</div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight:500; margin-right:10px;">Đáp án của bạn:</label>
+                        <input type="text" class="short-input" id="p3_q0" placeholder="Nhập số kết quả...">
+                    </div>
+                </div>
+        
+                
+            </div>
+            <div class="explanation-box p3-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div style="margin-bottom: 8px;">Đáp án chính xác: <strong style="color: #28a745;">$3,48$</strong></div>
+                <div>Thay tọa độ của $A$ và $B$ vào phương trình mặt phẳng $(P)$, ta có:<br>
+		$T_A = 6 + 0 + 5 \cdot 4 + 1 = 27 > 0$<br>
+		$T_B = -3 - 2 + 5 \cdot 1 + 1 = 1 > 0$<br>
+		Vì $T_A \cdot T_B > 0$ nên hai điểm $A, B$ nằm cùng phía so với mặt phẳng $(P)$.<br>
+		Gọi $A'$ là điểm đối xứng với $A$ qua mặt phẳng $(P)$.<br>
+		Đường thẳng $d$ đi qua $A\left(6;0;4\right)$ và vuông góc với $(P)$ có vectơ chỉ phương là $\vec{n}_P = \left(1;1;5\right)$.<br>
+		Phương trình tham số của $d$: $\begin{cases} x = 6 + t <br> y = t <br> z = 4 + 5t \end{cases}$<br>
+		Gọi $H$ là hình chiếu của $A$ trên $(P)$. Tọa độ của $H$ ứng với tham số $t$ thỏa mãn:<br>
+		$(6+t) + t + 5(4+5t) + 1 = 0 \Leftrightarrow 27t + 27 = 0 \Leftrightarrow t = -1 \Rightarrow H\left(5;-1;-1\right)$.<br>
+		Vì $H$ là trung điểm của $AA'$ nên tọa độ của $A'$ là:<br>
+		$\begin{cases} x_{A'} = 2x_H - x_A = 10 - 6 = 4 <br> y_{A'} = 2y_H - y_A = -2 - 0 = -2 <br> z_{A'} = 2z_H - z_A = -2 - 4 = -6 \end{cases} \Rightarrow A'\left(4;-2;-6\right)$.<br>
+		Khi đó, $MA + MB = MA' + MB \ge A'B$.<br>
+		Dấu "=" xảy ra khi $M$ là giao điểm của đường thẳng $A'B$ và mặt phẳng $(P)$.<br>
+		Ta có $\vec{A'B} = \left(-7;0;7\right) = -7\left(1;0;-1\right)$.<br>
+		Phương trình tham số của đường thẳng $A'B$: $\begin{cases} x = -3 + u <br> y = -2 <br> z = 1 - u \end{cases}$<br>
+		Tọa độ giao điểm $M$ ứng với $u$ thỏa mãn:<br>
+		$(-3 + u) + (-2) + 5(1 - u) + 1 = 0 \Leftrightarrow -4u + 1 = 0 \Leftrightarrow u = \frac{1}{4}$.<br>
+		Suy ra $M\left(-\frac{11}{4};-2;\frac{3}{4}\right)$.<br>
+		Độ dài đoạn $OM$ là:<br>
+		$OM = \sqrt{\left(-\frac{11}{4}\right)^2 + (-2)^2 + \left(\frac{3}{4}\right)^2} = \sqrt{\frac{121}{16} + 4 + \frac{9}{16}} = \sqrt{\frac{194}{16}} = \frac{\sqrt{194}}{4} \approx 3,48$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 2. Phòng chăm sóc khách hàng của công ty A làm việc từ $8\text{h}00$ sáng đến $20\text{h}00$ mỗi ngày. Nhân viên trực tổng đài làm việc theo $2$ ca, mỗi ca $8$ tiếng, ca I từ $8\text{h}00$ đến $16\text{h}00$ và ca II từ $12\text{h}00$ đến $20\text{h}00$. Tiền lương của nhân viên được tính theo giờ và cho trong bảng dưới đây:
+	
+		
+	
+	Để chăm sóc khách hàng tốt nhất thì cần tối thiểu $2$ nhân viên trong khoảng từ $16\text{h}00$ đến $20\text{h}00$, tối thiểu $10$ nhân viên trong giờ cao điểm từ $12\text{h}00$ đến $16\text{h}00$ và không quá $9$ nhân viên trong khoảng từ $8\text{h}00$ đến $12\text{h}00$. Do lượng khách hàng trong khoảng $8\text{h}00$ đến $16\text{h}00$ thường đông hơn nên phòng chăm sóc khách hàng cần số nhân viên ca I ít nhất phải gấp $1{,}5$ lần số nhân viên của ca II. Công ty A muốn huy động số lượng nhân viên mỗi ca sao cho chi phí tiền lương mỗi ngày là ít nhất. Khi đó, chi phí tiền lương ít nhất mà công ty A phải trả cho nhân viên mỗi ngày là $a$ (nghìn đồng). Giá trị của $a$ bằng bao nhiêu?</div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight:500; margin-right:10px;">Đáp án của bạn:</label>
+                        <input type="text" class="short-input" id="p3_q1" placeholder="Nhập số kết quả...">
+                    </div>
+                </div>
+        
+                <div class="tikz-container"><img src="D:\MYPY\APPQLCH\AUTOTEX\TT01\images\p3_q1_tab_0.png" style="width: 60%; max-width: 100%; height: auto; display: block; margin: 10px auto;"></div>
+            </div>
+            <div class="explanation-box p3-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div style="margin-bottom: 8px;">Đáp án chính xác: <strong style="color: #28a745;">2496</strong></div>
+                <div>Gọi $x$ và $y$ lần lượt là số nhân viên của ca I và ca II ($x, y \in \mathbb{N}$). <br>
+		- Số nhân viên làm việc trong khoảng từ $8\text{h}00$ đến $12\text{h}00$ là $x$. Theo giả thiết, ta có $x \le 9$. <br>
+		- Số nhân viên làm việc trong khoảng từ $12\text{h}00$ đến $16\text{h}00$ là $x + y$. Theo giả thiết, ta có $x + y \ge 10$. <br>
+		- Số nhân viên làm việc trong khoảng từ $16\text{h}00$ đến $20\text{h}00$ là $y$. Theo giả thiết, ta có $y \ge 2$. <br>
+		- Số nhân viên ca I ít nhất gấp $1{,}5$ lần số nhân viên ca II nên $x \ge 1{,}5y \Leftrightarrow 2x - 3y \ge 0$. <br>
+		Ta có hệ bất phương trình biểu diễn các điều kiện của bài toán:
+		\[
+		\begin{cases}
+			x \le 9 <br>
+			x + y \ge 10 <br>
+			y \ge 2 <br>
+			2x - 3y \ge 0 <br>
+			x, y \in \mathbb{N}
+		\end{cases}
+		\]
+		Biểu diễn miền nghiệm của hệ bất phương trình trên mặt phẳng tọa độ $Oxy$, ta được miền nghiệm là miền tứ giác $ABCD$ (kể cả biên) với các đỉnh là:
+		$A\left(9; 6\right)$, $B\left(6; 4\right)$, $C\left(8; 2\right)$, $D\left(9; 2\right)$. <br>
+		Tiền lương của mỗi nhân viên ca I trong một ngày là: $8 \times 32\,000 = 256\,000$ đồng. <br>
+		Tiền lương của mỗi nhân viên ca II trong một ngày là: $8 \times 30\,000 = 240\,000$ đồng. <br>
+		Tổng chi phí tiền lương mỗi ngày trả cho nhân viên (đơn vị nghìn đồng) là:
+		\[
+		T(x, y) = 256x + 240y
+		\]
+		Ta cần tìm cặp số nguyên $(x; y)$ thuộc miền nghiệm sao cho biểu thức $T(x, y)$ đạt giá trị nhỏ nhất. <br>
+		Các điểm có tọa độ nguyên nằm trong miền nghiệm gồm:
+		\begin{itemize}
+			\item Với $y = 2$: $\left(8; 2\right), \left(9; 2\right)$.
+			\item Với $y = 3$: $\left(7; 3\right), \left(8; 3\right), \left(9; 3\right)$.
+			\item Với $y = 4$: $\left(6; 4\right), \left(7; 4\right), \left(8; 4\right), \left(9; 4\right)$.
+			\item Với $y = 5$: $\left(8; 5\right), \left(9; 5\right)$.
+			\item Với $y = 6$: $\left(9; 6\right)$.
+		\end{itemize}
+		Ta tính giá trị của $T(x, y)$ tại các điểm nguyên trên:
+		\begin{itemize}
+			\item $T(8, 2) = 256 \times 8 + 240 \times 2 = 2528$.
+			\item $T(9, 2) = 256 \times 9 + 240 \times 2 = 2784$.
+			\item $T(7, 3) = 256 \times 7 + 240 \times 3 = 2512$.
+			\item $T(6, 4) = 256 \times 6 + 240 \times 4 = 2496$.
+			\item $T(7, 4) = 256 \times 7 + 240 \times 4 = 2752$.
+		\end{itemize}
+		So sánh các giá trị nhận được, ta thấy $T(x, y)$ đạt giá trị nhỏ nhất bằng $2496$ tại điểm $\left(6; 4\right)$. <br>
+		Vậy chi phí tiền lương ít nhất mỗi ngày mà công ty A phải trả là $2496$ nghìn đồng, suy ra $a = 2496$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 3. Trong một cuộc thi, có $7$ thí sinh đã được xếp ngồi cố định quanh một bàn tròn và giám thị có $3$ mã đề khác nhau (giả sử số lượng đề thi của mỗi mã là nhiều tùy ý). Hỏi có bao nhiêu cách phát đề cho các thí sinh, mỗi thí sinh $1$ đề sao cho hai thí sinh ngồi cạnh nhau thì khác mã đề?</div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight:500; margin-right:10px;">Đáp án của bạn:</label>
+                        <input type="text" class="short-input" id="p3_q2" placeholder="Nhập số kết quả...">
+                    </div>
+                </div>
+        
+                
+            </div>
+            <div class="explanation-box p3-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div style="margin-bottom: 8px;">Đáp án chính xác: <strong style="color: #28a745;">$126$</strong></div>
+                <div>Đánh số các thí sinh ngồi quanh bàn tròn theo thứ tự từ $1$ đến $7$.<br>
+		Bài toán đưa về việc tô màu các đỉnh của đồ thị chu trình $C_7$ bằng $3$ màu sao cho không có hai đỉnh kề nhau có cùng màu.<br>
+		Công thức tính số cách tô màu hợp lệ cho đồ thị chu trình $C_n$ với $k$ màu là:<br>
+		$P(C_n, k) = (k-1)^n + (-1)^n(k-1)$.<br>
+		Ở đây ta có $n = 7$ thí sinh và $k = 3$ mã đề.<br>
+		Số cách phát đề thỏa mãn yêu cầu là:<br>
+		$P(C_7, 3) = (3-1)^7 + (-1)^7(3-1) = 2^7 - 2 = 128 - 2 = 126$ cách.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 4. Vệ tinh Van Allen Probes được phóng lên không gian để nghiên cứu các vành đai bức xạ bao quanh Trái Đất. Vệ tinh này bay theo một quỹ đạo có chu kỳ $10$ giờ - nghĩa là mỗi vòng bay quanh Trái Đất kéo dài đúng $10$ giờ. Cứ mỗi vòng bay, vệ tinh lại xuyên qua vùng bức xạ mạnh và tích lũy thêm liều bức xạ. Biết rằng đơn vị của bức xạ là Gray ($\text{Gy}$), và khi tổng liều bức xạ chiếu vào vệ tinh đạt $1000$ Gray, thì vệ tinh hỏng hoàn toàn. Khoảng cách từ tâm Trái Đất đến vệ tinh được mô hình hóa bằng hàm số $R(T) = 7000 + 3000T$ ($\text{km}$), trong đó $T$ là thời gian tính bằng giờ, $0 \le T \le 10$, kể từ đầu vòng bay. Công thức suất liều bức xạ - tức là lượng bức xạ vệ tinh nhận được trong $1$ giờ, phụ thuộc vào khoảng cách $R$ ($\text{km}$) từ vệ tinh tới tâm Trái Đất, là $D(R) = 60 \cdot \left(\frac{R}{25000}\right)^2$ milliGray/giờ. Biết rằng do tính đối xứng và chu kỳ của quỹ đạo bay, tổng liều bức xạ vệ tinh nhận được trong một vòng bay $10$ giờ được tính bằng công thức $L = 2 \cdot \int_0^5 D(R(T))\,\text{d}T$, và $1\text{ Gray} = 1000\text{ milliGray}$. Tính số năm hoạt động của vệ tinh từ lúc bắt đầu hoạt động tới khi hỏng hoàn toàn *(không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng tới hai chữ số thập phân sau dấu phẩy, coi một năm có $365$ ngày, mỗi ngày có $24$ giờ)*.</div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight:500; margin-right:10px;">Đáp án của bạn:</label>
+                        <input type="text" class="short-input" id="p3_q3" placeholder="Nhập số kết quả...">
+                    </div>
+                </div>
+        
+                
+            </div>
+            <div class="explanation-box p3-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div style="margin-bottom: 8px;">Đáp án chính xác: <strong style="color: #28a745;">$5{,}19$</strong></div>
+                <div>Ta có biểu thức của $D(R(T))$ theo $T$ là:<br>
+		$D(R(T)) = 60 \cdot \left(\frac{7000 + 3000T}{25000}\right)^2 = \frac{12}{125}(7 + 3T)^2$.<br>
+		Tổng liều bức xạ vệ tinh nhận được trong một vòng bay $10$ giờ là:<br>
+		$L = 2 \cdot \int_0^5 \frac{12}{125}(7 + 3T)^2\,\text{d}T = \frac{24}{125} \left[ \frac{(7+3T)^3}{9} \right]_0^5 = \frac{24}{1125} \left( 22^3 - 7^3 \right) = 219{,}84\text{ milliGray}$.<br>
+		Đổi ra đơn vị Gray, ta có lượng bức xạ tích lũy sau mỗi vòng là $0{,}21984\text{ Gray}$.<br>
+		Vì vệ tinh hỏng hoàn toàn khi tích lũy đủ $1000\text{ Gray}$, số vòng bay tối đa của vệ tinh là:<br>
+		$N = \frac{1000}{0{,}21984}\text{ (vòng)}$.<br>
+		Mỗi vòng bay kéo dài $10$ giờ, do đó tổng thời gian hoạt động của vệ tinh tính theo giờ là:<br>
+		$t = N \cdot 10 = \frac{10000}{0{,}21984}\text{ (giờ)}$.<br>
+		Số năm hoạt động của vệ tinh là:<br>
+		$\text{Số năm} = \frac{t}{365 \cdot 24} = \frac{10000}{0{,}21984 \cdot 8760} \approx 5{,}19\text{ (năm)}$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 5. Trong âm nhạc, một quãng tám (octave) là khoảng cách âm thanh từ nốt Đô tới nốt Đô tiếp theo, theo thứ tự từ thấp đến cao là:
+	
+		Đô – Đô\#– Rê – Rê\#– Mi (E4) – Pha – Pha\#– Sol – Sol\#– La (A4) – La\#– Si – Đô
+	
+	trong đó khoảng cách giữa hai nốt liên tiếp gọi là một \textit{nửa cung} (semitone). Hai nốt cách nhau $n$ nửa cung thì tỷ lệ tần số nốt cao $f_{nc}$ và tần số nốt thấp $f_{nt}$ là $\frac{f_{nc}}{f_{nt}} = 2^{\frac{n}{12}}$; cho biết tần số chuẩn của nốt La (A4) là $440\text{ Hz}$. Trên đàn guitar, dây số 1 là nốt Mi (E4) đang bị chùng do thời tiết, tần số đo được hiện tại đang là $300\text{ Hz}$. Để căng lại dây đàn cho chuẩn, ta dùng núm xoay, và cứ vặn núm xoay $90^\circ$ thì nốt nhạc được tăng lên một nửa cung. Hỏi phải xoay núm của dây số 1 một góc bao nhiêu độ để dây số 1 trở về âm chuẩn *(không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng tới hàng đơn vị)*?</div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight:500; margin-right:10px;">Đáp án của bạn:</label>
+                        <input type="text" class="short-input" id="p3_q4" placeholder="Nhập số kết quả...">
+                    </div>
+                </div>
+        
+                
+            </div>
+            <div class="explanation-box p3-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div style="margin-bottom: 8px;">Đáp án chính xác: <strong style="color: #28a745;">$147^\circ$</strong></div>
+                <div>Nốt Mi (E4) thấp hơn nốt La (A4) một khoảng là $5$ nửa cung (Mi $\to$ Pha $\to$ Pha\# $\to$ Sol $\to$ Sol\# $\to$ La).<br>
+		Do đó, tần số chuẩn của nốt Mi (E4) là:<br>
+		$f_{\text{Mi}} = \frac{f_{\text{La}}}{2^{\frac{5}{12}}} = \frac{440}{2^{\frac{5}{12}}}\text{ Hz}$.<br>
+		Để đưa dây số 1 từ tần số $300\text{ Hz}$ về tần số chuẩn $f_{\text{Mi}}$, số nửa cung cần tăng thêm là $k$ thỏa mãn:<br>
+		$\frac{f_{\text{Mi}}}{300} = 2^{\frac{k}{12}} \Leftrightarrow \frac{440}{300 \cdot 2^{\frac{5}{12}}} = 2^{\frac{k}{12}} \Leftrightarrow 2^{\frac{k+5}{12}} = \frac{22}{15}$.<br>
+		Suy ra $k = 12\log_2\left(\frac{22}{15}\right) - 5 \approx 1{,}63$ nửa cung.<br>
+		Vì cứ vặn núm xoay $90^\circ$ thì nốt nhạc tăng lên một nửa cung, góc cần xoay để dây số 1 trở về âm chuẩn là:<br>
+		$\theta = k \cdot 90^\circ = \left(12\log_2\left(\frac{22}{15}\right) - 5\right) \cdot 90^\circ \approx 146{,}7^\circ \approx 147^\circ$.</div>
+            </div>
+        </div>
+        
+        <div class="question">
+            <div class="question-row">
+                <div class="question-content">
+                    <div class="question-header">Câu 6. Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều cạnh bằng $2$, hình chiếu của $A'$ trên $(ABC)$ trùng với trung điểm $M$ của $AB$; góc giữa cạnh bên và mặt đáy bằng $60^\circ$. Gọi $N$ là trung điểm của $CC'$. Tính khoảng cách từ $B'$ tới mặt phẳng $(A'MN)$ *(không làm tròn các bước trung gian, chỉ làm tròn kết quả cuối cùng tới hàng phần trăm)*.</div>
+                    <div style="margin-top: 15px;">
+                        <label style="font-weight:500; margin-right:10px;">Đáp án của bạn:</label>
+                        <input type="text" class="short-input" id="p3_q5" placeholder="Nhập số kết quả...">
+                    </div>
+                </div>
+        
+                
+            </div>
+            <div class="explanation-box p3-exp">
+                <div class="explanation-title">Hướng dẫn giải chi tiết:</div>
+                <div style="margin-bottom: 8px;">Đáp án chính xác: <strong style="color: #28a745;">$1{,}92$</strong></div>
+                <div>Chọn hệ trục tọa độ $Oxyz$ với gốc tọa độ $O$ trùng với $M(0,0,0)$.<br>
+		Trục $Ox$ trùng với đường thẳng $AB$, chiều dương hướng từ $A$ sang $B$, suy ra $A\left(-1, 0, 0\right)$ và $B\left(1, 0, 0\right)$.<br>
+		Trục $Oy$ song song với đường cao $CH$ của tam giác đều $ABC$, chiều dương hướng từ $M$ tới $C$, suy ra $C\left(0, \sqrt{3}, 0\right)$.<br>
+		Trục $Oz$ đi qua $M$ và vuông góc với mặt phẳng đáy, chiều dương hướng từ $M$ tới $A'$.<br>
+		Vì góc giữa cạnh bên $AA'$ và đáy bằng $60^\circ$ nên $\widehat{A'AM} = 60^\circ$.<br>
+		Ta có $A'M = AM \cdot \tan 60^\circ = 1 \cdot \sqrt{3} = \sqrt{3}$, suy ra $A'\left(0, 0, \sqrt{3}\right)$.<br>
+		Vectơ tịnh tiến của lăng trụ là $\vec{AA'} = \left(1, 0, \sqrt{3}\right)$.<br>
+		Tọa độ đỉnh $B'$ và $C'$ lần lượt là:<br>
+		$B' = B + \vec{AA'} = \left(2, 0, \sqrt{3}\right)$,<br>
+		$C' = C + \vec{AA'} = \left(1, \sqrt{3}, \sqrt{3}\right)$.<br>
+		Vì $N$ là trung điểm của $CC'$, ta có $N\left(\frac{1}{2}, \sqrt{3}, \frac{\sqrt{3}}{2}\right)$.<br>
+		Mặt phẳng $(A'MN)$ đi qua $M(0,0,0)$ và nhận vectơ pháp tuyến là:<br>
+		$\vec{n} = \left[\vec{MA'}, \vec{MN}\right] = \left(-3, \frac{\sqrt{3}}{2}, 0\right)$, chọn $\vec{n} = \left(6, -\sqrt{3}, 0\right)$.<br>
+		Phương trình mặt phẳng $(A'MN)$ là: $6x - \sqrt{3}y = 0$.<br>
+		Khoảng cách từ $B'$ tới mặt phẳng $(A'MN)$ là:<br>
+		$d\left(B', (A'MN)\right) = \frac{|6 \cdot 2 - \sqrt{3} \cdot 0|}{\sqrt{6^2 + (-\sqrt{3})^2}} = \frac{12}{\sqrt{39}} \approx 1{,}92$.</div>
+            </div>
+        </div>
+        
+            <button type="button" class="btn-submit" id="submitBtn" onclick="gradeExam()">Nộp bài</button>
+        </form>
+        <div id="result-box"></div>
+    </div>
+</div>
+
+<script>
+const p1Ans = [0, 0, 2, 3, 3, 3, 1, 0, 1, 2, 3, 3];
+const p2Ans = [['Đ', 'S', 'S', 'Đ'], ['S', 'Đ', 'S', 'Đ'], ['Đ', 'Đ', 'Đ', 'Đ'], ['Đ', 'S', 'Đ', 'S']];
+const p3Ans = ['$3,48$', '2496', '$126$', '$5{,}19$', '$147^\\circ$', '$1{,}92$'];
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz79Gal4ujbhjgI05_1UNFsrizZAbxItBhtME6NQW033_zzjfmkqEnFtABeIcoFu4hU/exec";
+const TENTM_CODE = "TT01";
+
+function startExam() {
+    let sName = document.getElementById('studentName').value.trim();
+    let sClass = document.getElementById('studentClass').value.trim();
+    if(sName === "" || sClass === "") {
+        alert("Vui lòng điền đầy đủ Họ tên và Lớp để có thể bắt đầu làm bài!");
+        return;
+    }
+    document.getElementById('studentName').disabled = true;
+    document.getElementById('studentClass').disabled = true;
+    document.querySelector('.btn-start').style.display = 'none';
+    document.getElementById('quiz-content-wrapper').style.display = 'block';
+    document.getElementById('quizForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+function gradeExam() {
+    let sName = document.getElementById('studentName').value.trim();
+    let sClass = document.getElementById('studentClass').value.trim();
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').innerText = "Đã nộp bài";
+
+    let p1Correct = 0, p2CorrectSub = 0, p2Score = 0, p3Correct = 0;
+    let reportRows = "", currentSTT = 1;
+    let labelsP1 = ["A", "B", "C", "D"], labelsP2 = ["a", "b", "c", "d"];
+
+    // 1. CHẤM PHẦN I
+    for(let i=0; i<p1Ans.length; i++) {
+        let rands = document.getElementsByName('p1_q'+i);
+        let selectedIdx = -1;
+        for(let r of rands) { if(r.checked) selectedIdx = parseInt(r.value); }
+        let userAns = selectedIdx !== -1 ? labelsP1[selectedIdx] : "Chưa trả lời";
+        let correctAns = labelsP1[p1Ans[i]];
+        let isCorrect = (selectedIdx === p1Ans[i]);
+        let score = isCorrect ? 0.25 : 0;
+        if(isCorrect) p1Correct++;
+        let badgeStyle = isCorrect ? "background:#e6f4ea; color:#137333;" : "background:#fce8e6; color:#c5221f;";
+        let ansStyle = isCorrect ? "color:#137333; font-weight:bold;" : "color:#c5221f;";
+
+        reportRows += "<tr><td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'>" + (currentSTT++) + "</td>" +
+            "<td style='border:1px solid #cbd5e1; padding:10px;'>Trắc nghiệm</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px; " + ansStyle + "'>" + userAns + "</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px; font-weight:600;'>" + correctAns + "</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'><span style='padding:4px 12px; border-radius:12px; font-size:0.85rem; font-weight:bold; " + badgeStyle + "'>" + (isCorrect ? "Đúng" : "Sai") + "</span></td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'>" + score + "</td></tr>";
+    }
+    let p1Score = p1Correct * 0.25;
+    
+    // 2. CHẤM PHẦN II
+    for(let i=0; i<p2Ans.length; i++) {
+        let correctInQuestion = 0, userAnsParts = [], correctAnsParts = [];
+        for(let j=0; j<4; j++) {
+            let rands = document.getElementsByName('p2_q'+i+'_'+j);
+            let selected = '';
+            for(let r of rands) { if(r.checked) selected = r.value; }
+            let isSubCorrect = (selected === p2Ans[i][j]);
+            let subAnsText = labelsP2[j] + ") " + (selected !== '' ? selected : '?');
+            if(selected !== '') { subAnsText = "<span style='color:" + (isSubCorrect ? "#137333" : "#c5221f") + "; font-weight:bold;'>" + subAnsText + "</span>"; }
+            userAnsParts.push(subAnsText);
+            correctAnsParts.push(labelsP2[j] + ") " + p2Ans[i][j]);
+            if(isSubCorrect) { correctInQuestion++; p2CorrectSub++; }
+        }
+        let qScore = 0;
+        if (correctInQuestion === 1) qScore = 0.1;
+        else if (correctInQuestion === 2) qScore = 0.25;
+        else if (correctInQuestion === 3) qScore = 0.5;
+        else if (correctInQuestion === 4) qScore = 1.0;
+        p2Score += qScore;
+        let isFullCorrect = (correctInQuestion === 4);
+        let badgeStyle = isFullCorrect ? "background:#e6f4ea; color:#137333;" : "background:#fce8e6; color:#c5221f;";
+
+        reportRows += "<tr><td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'>" + (currentSTT++) + "</td>" +
+            "<td style='border:1px solid #cbd5e1; padding:10px;'>Đúng-Sai</td>" +
+            "<td style='border:1px solid #cbd5e1; padding:10px;'> " + userAnsParts.join(' | ') + "</td>" +
+            "<td style='font-weight:600; border:1px solid #cbd5e1; padding:10px;'>" + correctAnsParts.join(' | ') + "</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'><span style='padding:4px 12px; border-radius:12px; font-size:0.85rem; font-weight:bold; " + badgeStyle + "'>" + (isFullCorrect ? "Đúng" : "Sai") + "</span></td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'>" + qScore + "</td></tr>";
+    }
+    
+    // 3. CHẤM PHẦN III
+    for(let i=0; i<p3Ans.length; i++) {
+        let inputVal = document.getElementById('p3_q'+i).value.trim();
+        let displayVal = inputVal === "" ? "Chưa trả lời" : inputVal;
+        let normalizedUser = inputVal.replace(/\s+/g, '').replace(',', '.');
+        let normalizedCorrect = p3Ans[i]
+        .toString()
+        .replace(/\$/g, '')      // bỏ dấu $
+        .replace(/\,/g, ',')    // xử lý \,
+        .replace(/\s+/g, '')
+        .replace(',', '.');
+        let isCorrect = (normalizedUser !== "" && normalizedUser === normalizedCorrect);
+        let score = isCorrect ? 0.5 : 0;
+        if(isCorrect) p3Correct++;
+        let badgeStyle = isCorrect ? "background:#e6f4ea; color:#137333;" : "background:#fce8e6; color:#c5221f;";
+        let ansStyle = isCorrect ? "color:#137333; font-weight:bold;" : "color:#c5221f;";
+
+        reportRows += "<tr><td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'>" + (currentSTT++) + "</td>" +
+            "<td style='border:1px solid #cbd5e1; padding:10px;'>Trả lời ngắn</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px; " + ansStyle + "'>" + displayVal + "</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px; font-weight:600;'>" + p3Ans[i] + "</td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'><span style='padding:4px 12px; border-radius:12px; font-size:0.85rem; font-weight:bold; " + badgeStyle + "'>" + (isCorrect ? "Đúng" : "Sai") + "</span></td>" +
+            "<td style='text-align:center; border:1px solid #cbd5e1; padding:10px;'>" + score + "</td></tr>";
+    }
+    let p3Score = p3Correct * 0.5;
+    
+    let totalScore = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+    document.querySelectorAll('.explanation-box').forEach(function(box) { box.style.display = 'block'; });
+    let now = new Date();
+    let timeStr = now.toLocaleTimeString('vi-VN') + ' ' + now.toLocaleDateString('vi-VN');
+
+    let totalScoreDisplay = '<div style="border: 1px solid #e0e0e0; padding: 25px; border-radius: 12px; margin-top:30px; background:#fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">' +
+        '<h2 style="color:#1a375d; text-align:left; margin-top:0; font-size: 1.6rem; border-bottom:2px solid #1a73e8; padding-bottom:10px;">KẾT QUẢ BÀI LÀM</h2>' +
+        '<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:15px; margin: 20px 0;">' +
+            '<div style="background:#f8f9fa; border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;"><span style="font-size:0.85rem; color:#64748b; display:block;">Học sinh</span><strong style="font-size:1.2rem; color:#1e293b;">' + sName + '</strong></div>' +
+            '<div style="background:#f8f9fa; border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;"><span style="font-size:0.85rem; color:#64748b; display:block;">Tổng điểm</span><strong style="font-size:1.2rem; color:#d93025;">' + totalScore.toFixed(2) + '</strong></div>' +
+            '<div style="background:#f8f9fa; border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;"><span style="font-size:0.85rem; color:#64748b; display:block;">Số câu TN</span><strong style="font-size:1.2rem; color:#1e293b;">' + p1Ans.length + '</strong></div>' +
+            '<div style="background:#f8f9fa; border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;"><span style="font-size:0.85rem; color:#64748b; display:block;">Số câu Đ-S</span><strong style="font-size:1.2rem; color:#1e293b;">' + p2Ans.length + '</strong></div>' +
+            '<div style="background:#f8f9fa; border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;"><span style="font-size:0.85rem; color:#64748b; display:block;">Số câu TLN</span><strong style="font-size:1.2rem; color:#1e293b;">' + p3Ans.length + '</strong></div>' +
+            '<div style="background:#f8f9fa; border:1px solid #e2e8f0; padding:12px; border-radius:8px; text-align:center;"><span style="font-size:0.85rem; color:#64748b; display:block;">Thời điểm nộp</span><span style="font-size:0.9rem; font-weight:bold; color:#475569; line-height:1.2;">' + timeStr + '</span></div>' +
+        '</div>' +
+        '<div style="overflow-x:auto; margin-top:25px;">' +
+            '<table style="width:100%; border-collapse: collapse; font-size:0.95rem;">' +
+                '<thead><tr style="background:#e8f0fe; color:#1967d2;">' +
+                    '<th style="border:1px solid #cbd5e1; padding:10px; width:60px; text-align:center;">STT</th>' +
+                    '<th style="border:1px solid #cbd5e1; padding:10px; width:120px; text-align:left;">Loại</th>' +
+                    '<th style="border:1px solid #cbd5e1; padding:10px; text-align:left;">Nội dung trả lời</th>' +
+                    '<th style="border:1px solid #cbd5e1; padding:10px; text-align:left;">Đáp án đúng</th>' +
+                    '<th style="border:1px solid #cbd5e1; padding:10px; width:100px; text-align:center;">Kết quả</th>' +
+                    '<th style="border:1px solid #cbd5e1; padding:10px; width:80px; text-align:center;">Điểm</th>' +
+                '</tr></thead><tbody>' + reportRows + '</tbody></table></div></div>';
+    
+    document.getElementById('result-box').innerHTML = totalScoreDisplay;
+    document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
+
+    if(GOOGLE_SHEET_URL !== "") {
+        let formData = new URLSearchParams();
+        formData.append("tentm", TENTM_CODE);
+        formData.append("time", timeStr);
+        formData.append("hoten", sName);
+        formData.append("lop", sClass);
+        formData.append("diem_tracnghiem", p1Score);
+        formData.append("diem_dungsai", p2Score);
+        formData.append("diem_tlngan", p3Score);
+        formData.append("tong_diem", totalScore);
+
+        let p1Details = [], p1CorrectAnswers = [];
+        for(let i=0; i<p1Ans.length; i++) {
+            let rands = document.getElementsByName('p1_q'+i);
+            let selectedIdx = -1;
+            for(let r of rands) { if(r.checked) selectedIdx = parseInt(r.value); }
+            p1Details.push((i+1) + ":" + (selectedIdx !== -1 ? labelsP1[selectedIdx] : "X"));
+            p1CorrectAnswers.push((i+1) + ":" + labelsP1[p1Ans[i]]);
+        }
+        formData.append("chitiet_p1", p1Details.join(" | "));
+        formData.append("da_p1", p1CorrectAnswers.join(" | "));
+
+        let p2Details = [], p2CorrectAnswers = [];
+        for(let i=0; i<p2Ans.length; i++) {
+            let subAns = [], subCorrect = [];
+            for(let j=0; j<4; j++) {
+                let rands = document.getElementsByName('p2_q'+i+'_'+j);
+                let selected = 'X';
+                for(let r of rands) { if(r.checked) selected = r.value; }
+                subAns.push(labelsP2[j] + "-" + selected);
+                subCorrect.push(labelsP2[j] + "-" + p2Ans[i][j]);
+            }
+            p2Details.push((i+1) + ":" + subAns.join(","));
+            p2CorrectAnswers.push((i+1) + ":" + subCorrect.join(","));
+        }
+        formData.append("chitiet_p2", p2Details.join(" | "));
+        formData.append("da_p2", p2CorrectAnswers.join(" | "));
+
+        let p3Details = [], p3CorrectAnswers = [];
+        for(let i=0; i<p3Ans.length; i++) {
+            let val = document.getElementById('p3_q'+i).value.trim();
+            p3Details.push((i+1) + ":" + (val === "" ? "X" : val));
+            p3CorrectAnswers.push((i+1) + ":" + p3Ans[i]);
+        }
+        formData.append("chitiet_p3", p3Details.join(" | "));
+        formData.append("da_p3", p3CorrectAnswers.join(" | "));
+
+        let dapan_dung = "P1: [" + p1CorrectAnswers.join(", ") + "] || P2: [" + p2CorrectAnswers.join(" | ") + "] || P3: [" + p3CorrectAnswers.join(", ") + "]";
+        formData.append("dapan_dung", dapan_dung);
+
+        setTimeout(function() {
+            fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: formData.toString()
+            })
+            .then(function() { console.log("Gửi bài làm thành công."); })
+            .catch(function(e) { console.error("Lỗi gửi dữ liệu:", e); });
+        }, 100);
+    }
+}
+</script>
+</body>
+</html>
